@@ -3,111 +3,225 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>My Portfolio</title>
-  <link rel="stylesheet" href="style.css" />
-  <link rel="icon" type="image/png" href="profile.jpeg">
+  <title>Prabu S – Cybersecurity Engineer | SOC &amp; Cloud Security</title>
+  <meta name="description" content="Prabu S – cybersecurity engineer. SOC monitoring (Wazuh SIEM, Sophos EDR), AWS cloud security and product security for ThreatReady.io." />
+  <meta property="og:title" content="Prabu S – Cybersecurity Engineer" />
+  <meta property="og:description" content="SOC monitoring, AWS cloud security and product security." />
+  <meta property="og:image" content="https://prabu-s-19.github.io/TECHFO/photo-square.jpg" />
+  <link rel="icon" type="image/jpeg" href="photo-square.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
   <script defer src="script.js"></script>
 </head>
 <body>
-  <header class="intro">
-    <img src="profile.jpeg" alt="Profile Image" style="width: 140px; border-radius: 50%; margin-bottom: 1rem; box-shadow: 0 0 20px #00f2f0;">
-    <h1 class="glitch-text">Hi, I'm <span>PRABU S</span></h1>
-    <p class="tagline"></p>
-    <div class="intro-buttons">
-      <button onclick="scrollToSection('about')">About Me</button>
-      <button onclick="scrollToSection('education')">Education</button>
-      <button onclick="scrollToSection('projects')">Projects</button>
-      <button onclick="scrollToSection('achievements')">Achievements</button>
-      <button onclick="scrollToSection('contact')">Contact</button>
+  <canvas id="matrix" aria-hidden="true"></canvas>
+
+  <nav class="nav">
+    <a href="#top" class="logo">&lt;PS/&gt;</a>
+    <button class="menu-btn" aria-label="Open menu" aria-expanded="false">☰</button>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#certifications">Certs</a></li>
+      <li><a href="#contact" class="nav-cta">Hire me</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero" id="top">
+    <div class="hero-text">
+      <p class="status"><span class="dot"></span> Open to SOC L1 &amp; Cloud Security roles</p>
+      <h1>Hi, I'm <span class="grad">Prabu S</span></h1>
+      <p class="role-line">&gt; <span id="typed">Cybersecurity Engineer</span><span class="caret">▍</span></p>
+      <p class="lead">I watch the alerts, trace the logs and build the labs that train the next analysts:
+        SOC monitoring with <b>Wazuh</b> and <b>Sophos EDR</b>, <b>AWS</b> cloud security, and product security for
+        <b>ThreatReady.io</b>.</p>
+      <div class="hero-cta">
+        <a href="#projects" class="btn primary">View my work</a>
+        <a href="#contact" class="btn ghost">Get in touch</a>
+        <a href="https://www.linkedin.com/in/prabu-cybersecurity-s" target="_blank" rel="noopener" class="btn ghost">LinkedIn ↗</a>
+      </div>
+    </div>
+    <div class="hero-photo">
+      <div class="frame">
+        <img src="photo.jpg" alt="Prabu S" width="640" height="800">
+        <span class="scanline" aria-hidden="true"></span>
+      </div>
+      <span class="chip c1">🛡️ SOC · Wazuh SIEM</span>
+      <span class="chip c2">☁️ AWS Security</span>
+      <span class="chip c3">📜 ISO 27001 LI &amp; LA</span>
     </div>
   </header>
 
-  <main class="container">
-    <section id="about">
-      <h2>About Me</h2>
-      <p>Im a passionate and aspiring <span class="highlight">web developer</span>. As a fresher in the field, I enjoy building responsive websites, learning new frameworks, and solving real-world coding challenges. Welcome to my portfolio!</p>
-    </section>
+  <section class="stats reveal">
+    <div><strong data-count="3">3</strong><span>security roles</span></div>
+    <div><strong data-count="20" data-suffix="+">20+</strong><span>GuardDuty findings triaged</span></div>
+    <div><strong data-count="50" data-suffix="+">50+</strong><span>cloud resources monitored</span></div>
+    <div><strong data-count="2">2</strong><span>ISO 27001 certifications</span></div>
+  </section>
 
-    <section id="education">
-      <h2>Education</h2>
-      <ul style="list-style-type: none; line-height: 1.8;">
-        <li><b><strong>B.Tech IT</strong></b> -<p> P.S.V College of Engineering and Technology,Krishnagiri</p></li>
-        <li><strong>HSC</strong> -  <p> <p>        Sri Vijay Shanthi Jain Matriculation Higher Secondary School (2021 - 2022)</p></li>
-        <li><strong>SSLC</strong> - <p>         Sri Vijay Shanthi Jain Matriculation Higher Secondary School (2018 - 2019)</p></li>
-      </ul>
-    </section>
-
-    <section id="projects">
-      <h2>Projects</h2>
-      <div class="project-grid">
-        <div class="card">
-          <h3>My PORTFOLIO</h3>
-          <p>Portfolio website built using HTML, CSS, and JavaScript animations.</p>
+  <main>
+    <section id="about" class="reveal">
+      <h2><span class="num">01.</span> About me</h2>
+      <div class="about-grid">
+        <div>
+          <p>I'm a cybersecurity graduate (<b>B.Tech IT, 2026</b>) working across <b>security operations</b> and
+            <b>cloud security</b>. In my SOC internship I monitored endpoint logs in Wazuh SIEM, triaged
+            network-monitoring alerts and escalated confirmed threats found in Sophos EDR.</p>
+          <p>Today I build security tools, end-to-end SOC labs and a firewall simulator for <b>ThreatReady.io</b> at
+            Aerovant Technologies, giving freshers hands-on exposure to real security work.</p>
         </div>
-        <div class="card">
-          <h3>Project Two</h3>
-          <p>Landing page design with responsive layout and dark theme UI.</p>
+        <div class="terminal" aria-label="Profile summary">
+          <div class="term-bar"><i></i><i></i><i></i><span>prabu@soc:~</span></div>
+<pre><span class="p">$</span> whoami
+prabu_s — cybersecurity engineer
+<span class="p">$</span> cat focus.txt
+[+] SOC L1: alert triage &amp; escalation
+[+] Cloud: AWS GuardDuty · CloudTrail · IAM
+[+] Product security @ ThreatReady.io
+<span class="p">$</span> status --hiring
+<span class="ok">AVAILABLE</span> for SOC &amp; cloud security roles</pre>
         </div>
       </div>
     </section>
 
-    <section id="achievements">
-      <h2>Achievements</h2>
-      <div class="project-grid">
-        <div class="card">
-          <h3>Foundations of Cybersecurity</h3>
+    <section id="experience" class="reveal">
+      <h2><span class="num">02.</span> Experience</h2>
+      <div class="timeline">
+        <article class="t-item">
+          <div class="t-head"><h3>Product Security Developer</h3><span class="date">Oct 2026 – Present</span></div>
+          <p class="org">Aerovant Technologies · ThreatReady.io</p>
           <ul>
-  <li>
-    <a href="CyberSecurityCertificate.pdf" download>
-    C L I C K  TO  S E E   
-    </a>
-  </li>
-</ul>
-          <p>An online non-credit course authorized by Google and offered through Coursera</p>
-        </div>
-
-        <div class="card">
-          <h3>PARTICIPATION in Learnathon 2024</h3>
-<ul>
-  <li>
-    <a href="ICT_ACADEMY_LEARNATHON.pdf" download>
-    C L I C K  TO  S E E   
-    </a>
-  </li>
-</ul>
-          <p>For successfully completing 8 courses in Learnathon 2024 Organized by ICT Academy</p>
-        </div>
+            <li>Build security tools inside ThreatReady.io, a cybersecurity product built from scratch for skill assessments and hands-on labs.</li>
+            <li>Handle product security from code level to basic security checks across the application.</li>
+            <li><b>SOC labs:</b> log analysis, alert triage and L1 investigation through to case closure.</li>
+            <li><b>Firewall simulator:</b> learners build rules from scratch, from basic to expert-level tasks.</li>
+          </ul>
+        </article>
+        <article class="t-item">
+          <div class="t-head"><h3>SOC Analyst Intern</h3><span class="date">Jun 2026 – Sep 2026</span></div>
+          <p class="org">Aerovant Technologies</p>
+          <ul>
+            <li>Monitored endpoint logs in <b>Wazuh SIEM</b> and triaged network-monitoring alerts, separating real threats from false positives.</li>
+            <li>Investigated endpoint anomalies in <b>Sophos EDR</b> and escalated confirmed threats.</li>
+            <li>Administered <b>SonicWall</b>: blocked malicious IPs, configured MAC binding, took config backups.</li>
+            <li>Monitored servers with <b>Zabbix</b>; VM snapshots, daily backups and IT support.</li>
+          </ul>
+        </article>
+        <article class="t-item">
+          <div class="t-head"><h3>Cloud Security Intern</h3><span class="date">Jun 2025</span></div>
+          <p class="org">ISRDF, Krishnagiri</p>
+          <ul>
+            <li>Triaged 20+ simulated <b>GuardDuty</b> findings by severity and investigated affected resources.</li>
+            <li>Monitored security logs across 50+ resources with <b>CloudWatch</b>; traced API activity with <b>CloudTrail</b>.</li>
+            <li>Configured <b>IAM</b> users, roles and policies for 12+ roles following least privilege.</li>
+            <li>Labs: AWS WAF (SQLi/XSS), KMS encryption at rest, VPC, Security Groups, NACLs.</li>
+          </ul>
+        </article>
       </div>
     </section>
 
+    <section id="projects" class="reveal">
+      <h2><span class="num">03.</span> Projects</h2>
+      <div class="filters" role="tablist">
+        <button class="active" data-filter="all">All</button>
+        <button data-filter="soc">SOC</button>
+        <button data-filter="cloud">Cloud</button>
+        <button data-filter="appsec">AppSec / AI</button>
+      </div>
+      <div class="cards">
+        <article class="card" data-cat="soc">
+          <div class="card-ico">🧪</div>
+          <h3>ThreatReady SOC Labs</h3>
+          <p>End-to-end SOC labs: log analysis and alert triage through to L1 investigation and closing the case.</p>
+          <p class="tags"><span>SOC</span><span>Log analysis</span><span>Triage</span></p>
+        </article>
+        <article class="card" data-cat="soc">
+          <div class="card-ico">🧱</div>
+          <h3>Firewall Simulator</h3>
+          <p>A simulated firewall where freshers build rules from scratch, with tasks from basic to expert level.</p>
+          <p class="tags"><span>Network security</span><span>Firewall</span></p>
+        </article>
+        <article class="card" data-cat="soc">
+          <div class="card-ico">🚨</div>
+          <h3>SOC Monitoring – Industry Project</h3>
+          <p>Wazuh SIEM endpoint log monitoring, network alert triage and Sophos EDR escalation at Aerovant.</p>
+          <p class="tags"><span>Wazuh</span><span>Sophos EDR</span></p>
+        </article>
+        <article class="card" data-cat="soc">
+          <div class="card-ico">🔎</div>
+          <h3>Wazuh SIEM Lab</h3>
+          <p>Built a Wazuh stack with agents, simulated a brute-force attack, detected it and blocked the attacking IP.</p>
+          <p class="tags"><span>Detection</span><span>Blue team</span></p>
+        </article>
+        <article class="card" data-cat="cloud">
+          <div class="card-ico">☁️</div>
+          <h3>AWS Cloud Security Lab</h3>
+          <p>GuardDuty findings, CloudTrail API tracing, CloudWatch monitoring, least-privilege IAM, WAF rules and KMS.</p>
+          <p class="tags"><span>AWS</span><span>GuardDuty</span><span>IAM</span></p>
+        </article>
+        <article class="card" data-cat="appsec">
+          <div class="card-ico">📎</div>
+          <h3>Opaline – Attachment Defense</h3>
+          <p>AI email attachment scanner (DistilBERT) with sandbox isolation and document-to-image safe preview.</p>
+          <p class="tags"><span>AI security</span><span>Phishing</span></p>
+        </article>
+      </div>
+    </section>
 
-    <section id="contact">
-      <h2>Contact</h2>
-      <form id="contact-form" action="https://formspree.io/f/xoveyloy" method="POST">
-  <input type="text" name="name" placeholder="Your Name" required />
-  <input type="email" name="email" placeholder="Your Email" required />
-  <textarea name="message" placeholder="Your Message" required></textarea>
-  <button type="submit">Send Message</button>
-</form>
+    <section id="skills" class="reveal">
+      <h2><span class="num">04.</span> Toolkit</h2>
+      <div class="skills">
+        <div class="skill-box"><h3>SIEM &amp; Monitoring</h3><p class="pills"><span>Wazuh</span><span>Splunk</span><span>Alert triage</span><span>Log analysis</span><span>MITRE ATT&amp;CK</span></p></div>
+        <div class="skill-box"><h3>Endpoint &amp; Network</h3><p class="pills"><span>Sophos EDR</span><span>SonicWall</span><span>Wireshark</span><span>Nmap</span><span>Zabbix</span></p></div>
+        <div class="skill-box"><h3>Cloud Security (AWS)</h3><p class="pills"><span>GuardDuty</span><span>CloudTrail</span><span>CloudWatch</span><span>IAM</span><span>WAF</span><span>KMS</span><span>VPC / SG / NACL</span></p></div>
+        <div class="skill-box"><h3>AppSec &amp; DevSecOps</h3><p class="pills"><span>Burp Suite</span><span>Metasploit</span><span>SQLMap</span><span>Jenkins</span><span>Docker</span><span>Git</span><span>Linux / Kali</span><span>Python</span><span>Bash</span></p></div>
+        <div class="skill-box"><h3>Governance</h3><p class="pills"><span>ISO/IEC 27001:2022</span><span>ISMS</span><span>Vulnerability assessment</span></p></div>
+      </div>
+    </section>
 
-<!-- Success message box -->
-<div id="form-status" style="margin-top: 15px; color: #00f2f0;"></div>
+    <section id="certifications" class="reveal">
+      <h2><span class="num">05.</span> Certifications &amp; education</h2>
+      <div class="certs">
+        <div class="cert gold"><b>ISO/IEC 27001:2022</b><span>Lead Implementer &amp; Lead Auditor</span></div>
+        <div class="cert gold"><b>AWS Cloud Security &amp; Risk Management</b><span>ISRDF (Whizlabs)</span></div>
+        <div class="cert"><b>Junior Cybersecurity Analyst</b><span>Hack The Box · in progress</span></div>
+        <div class="cert"><b>Foundations of Cybersecurity</b><span>Google / Coursera · <a href="CyberSecurityCertificate.pdf" target="_blank" rel="noopener">view</a></span></div>
+        <div class="cert"><b>LetsDefend · TryHackMe</b><span>Cyber Security for Students, Network Fundamentals, Pre-Security</span></div>
+        <div class="cert"><b>Deloitte Cyber Job Simulation</b><span>Forage · 2026</span></div>
+        <div class="cert"><b>Learnathon 2024</b><span>ICT Academy · 8 courses · <a href="ICT_ACADEMY_LEARNATHON.pdf" target="_blank" rel="noopener">view</a></span></div>
+      </div>
+      <div class="edu">
+        <div><b>B.Tech, Information Technology</b><span>P.S.V College of Engineering &amp; Technology, Krishnagiri · CGPA 8.6 · 2026</span></div>
+        <div><b>HSC</b><span>Sri Vijaya Shanthi Jain Matric. Hr. Sec. School, Tirupattur · 85% · 2022</span></div>
+      </div>
+    </section>
+
+    <section id="contact" class="reveal">
+      <h2><span class="num">06.</span> Let's talk</h2>
+      <div class="contact-grid">
+        <div>
+          <p class="big">Hiring for a SOC analyst or cloud security role? I'd love to hear from you.</p>
+          <p><a class="mail" href="mailto:prabhutpt2004@gmail.com">prabhutpt2004@gmail.com</a></p>
+          <div class="socials">
+            <a href="https://www.linkedin.com/in/prabu-cybersecurity-s" target="_blank" rel="noopener">LinkedIn ↗</a>
+            <a href="https://github.com/PRABU-S-19" target="_blank" rel="noopener">GitHub ↗</a>
+          </div>
+        </div>
+        <form id="contact-form" action="https://formspree.io/f/xoveyloy" method="POST">
+          <input type="text" name="name" placeholder="Your name" required />
+          <input type="email" name="email" placeholder="Your email" required />
+          <textarea name="message" placeholder="Your message" required></textarea>
+          <button type="submit" class="btn primary">Send message</button>
+          <div id="form-status" role="status"></div>
+        </form>
+      </div>
     </section>
   </main>
 
-  <footer style="text-align: center; padding: 40px 0; background: #111; border-top: 1px solid #00f2f0;">
-    <p>Connect with me:</p>
-    <div style="margin-top: 15px;">
-      <a href="https://mail.google.com/mail/?view=cm&fs=1&to=prabhutpt2004@gmail.com" target="_blank" style="margin: 0 15px;"><img src="gmail-icon.png" alt="Mail" width="30"></a>
-      <a href="https://www.linkedin.com/in/prabu-s-a667012b9?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank" style="margin: 0 15px;"><img src="linkedin-icon.png" alt="LinkedIn" width="33"></a>
-      <a href="https://github.com/PRABU-S-19" target="_blank" style="margin: 0 15px;"><img src="git-logo.png" alt="Github" width="33"></a>
-      <a href="https://www.instagram.com/im_prabu19/profilecard/?igsh=eXFvZTU3MzlrMHNr" target="_blank" style="margin: 0 15px;"><img src="insta-logo.png" alt="Instagram" width="33"></a>
-      <a href="https://facebook.com/yourprofile" target="_blank" style="margin: 0 15px;"><img src="fb-logo.png" alt="Facebook" width="30"></a>
-      <a href="https://x.com/Im_prabu19?t=unkhP4zsg7nam9UFHM3N5g&s=09" target="_blank" style="margin: 0 15px;"><img src="twit-icon.png" alt="X" width="30"></a>
-    </div>
-  </footer>
+  <footer>© 2026 Prabu S · Built by hand, secured by habit.</footer>
 </body>
 </html>
